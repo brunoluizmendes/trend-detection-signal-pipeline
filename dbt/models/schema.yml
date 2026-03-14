@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_news_mentions
+    description: Staging projection for news_mentions.
+    columns:
+      - name: signal_id
+        tests:
+          - not_null
+          - unique
+      - name: topic_name
+        tests:
+          - not_null
+      - name: published_at
+        tests:
+          - not_null
+      - name: mention_count
+        tests:
+          - not_null
+  - name: stg_social_signals
+    description: Staging projection for social_signals.
+    columns:
+      - name: social_signal_id
+        tests:
+          - not_null
+          - unique
+      - name: topic_name
+        tests:
+          - not_null
+      - name: captured_at
+        tests:
+          - not_null
+      - name: mention_count
+        tests:
+          - not_null
+  - name: stg_search_signals
+    description: Staging projection for search_signals.
+    columns:
+      - name: search_signal_id
+        tests:
+          - not_null
+          - unique
+      - name: topic_name
+        tests:
+          - not_null
+      - name: date
+        tests:
+          - not_null
+      - name: search_volume
+        tests:
+          - not_null
+  - name: fct_trending_topics
+    description: Analytics-ready model for the trend-detection-signal-pipeline demo.
+    columns:
+      - name: business_key
+        tests:
+          - not_null
+      - name: metric_value
+        tests:
+          - not_null

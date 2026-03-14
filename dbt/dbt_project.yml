@@ -1,0 +1,20 @@
+name: "trend_detection_pipeline"
+version: "1.0.0"
+config-version: 2
+profile: "portfolio_dbt"
+
+model-paths: ["models"]
+seed-paths: ["runtime_seeds"]
+
+models:
+  trend_detection_pipeline:
+    staging:
+      +materialized: view
+      +schema: staging
+    analytics:
+      +materialized: table
+      +schema: analytics
+
+seeds:
+  trend_detection_pipeline:
+    +quote_columns: false
